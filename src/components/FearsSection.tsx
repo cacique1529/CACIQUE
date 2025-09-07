@@ -14,17 +14,20 @@ const FearsSection: React.FC = () => {
     <section className="py-20 px-4 bg-gray-50">
       <div className="container mx-auto max-w-4xl">
         <h2 className="text-4xl md:text-5xl font-bold text-gray-800 mb-12 text-center">
-          Se você não sabe...
+          Se você mamãe não sabe...
         </h2>
         
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
+        <div 
+          className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12 p-8 rounded-2xl bg-cover bg-center"
+          style={{ backgroundImage: 'url(https://i.postimg.cc/wjBpSS0B/FUNDO.webp)' }}
+        >
           {fears.map((fear, index) => (
             <div 
               key={index} 
-              className={`bg-white p-6 rounded-2xl shadow-lg flex items-start transform hover:scale-105 transition-transform duration-300 ${fears.length % 2 !== 0 && index === fears.length - 1 ? 'md:col-span-2' : ''}`}
+              className={`bg-white/80 backdrop-blur-sm p-6 rounded-2xl shadow-lg flex items-start transform hover:scale-105 transition-transform duration-300 ${fears.length % 2 !== 0 && index === fears.length - 1 ? 'md:col-span-2' : ''}`}
             >
               <HelpCircle className="text-brand-pink w-8 h-8 mr-4 mt-1 flex-shrink-0" />
-              <p className="text-gray-700 text-lg">{fear}</p>
+              <p className="text-gray-900 font-medium text-lg">{fear}</p>
             </div>
           ))}
         </div>
