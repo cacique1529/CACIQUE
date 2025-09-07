@@ -58,3 +58,16 @@
 ::-webkit-scrollbar-thumb:hover {
   background: #a8a8a8;
 }
+
+@keyframes infinite-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-infinite-scroll {
+  animation: infinite-scroll 25s linear infinite;
+}

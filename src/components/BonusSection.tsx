@@ -1,53 +1,49 @@
 import React from 'react';
-import ImageCarousel from './ImageCarousel';
+// Import Swiper React components
+import { Swiper, SwiperSlide } from 'swiper/react';
+
+// Import Swiper styles
+import 'swiper/css';
+import 'swiper/css/autoplay';
+
+// import required modules
+import { Autoplay } from 'swiper/modules';
+
+const images = [
+  'https://i.postimg.cc/cJ9n2jf7/1.png',
+  'https://i.postimg.cc/kX3t0WRH/2.png',
+  'https://i.postimg.cc/TYVWfhr3/3.png',
+  'https://i.postimg.cc/bY2tVmrb/4.png',
+  'https://i.postimg.cc/sxSGBgqK/5.png',
+];
 
 const BonusSection: React.FC = () => {
-  const bonusImages = [
-    'https://images.pexels.com/photos/4259140/pexels-photo-4259140.jpeg?auto=compress&cs=tinysrgb&w=400',
-    'https://images.pexels.com/photos/4259707/pexels-photo-4259707.jpeg?auto=compress&cs=tinysrgb&w=400',
-    'https://images.pexels.com/photos/4259750/pexels-photo-4259750.jpeg?auto=compress&cs=tinysrgb&w=400',
-    'https://images.pexels.com/photos/4259751/pexels-photo-4259751.jpeg?auto=compress&cs=tinysrgb&w=400',
-    'https://images.pexels.com/photos/4259752/pexels-photo-4259752.jpeg?auto=compress&cs=tinysrgb&w=400',
-  ];
-
   return (
-    <section className="py-16 px-4 bg-green-50">
-      <div className="container mx-auto">
-        <div className="max-w-4xl mx-auto">
-          <h2 className="text-3xl font-bold text-red-600 mb-8 flex items-center">
-            🎁 🎁 Presentinhos que você leva junto!
-          </h2>
-          
-          <p className="text-lg text-gray-700 mb-8">
-            Além do eBook completo com mais de 100 receitinhas, você ainda recebe 
-            esses bônus incríveis para facilitar ainda mais sua rotina:
-          </p>
-
-          <ImageCarousel images={bonusImages} />
-
-          <div className="grid md:grid-cols-2 gap-8 mt-8">
-            <div className="bg-pink-100 rounded-xl p-6">
-              <h3 className="text-xl font-bold text-brown-800 mb-4">
-                AMAMENTAÇÃO
-              </h3>
-              <div className="text-6xl mb-4">🤱</div>
-              <p className="text-gray-700">
-                Guia completo sobre amamentação e introdução alimentar
-              </p>
-            </div>
-
-            <div className="bg-blue-100 rounded-xl p-6">
-              <h3 className="text-xl font-bold text-blue-800 mb-4">
-                Dicas de Armazenamento de Alimentos para Bebês
-              </h3>
-              <div className="text-6xl mb-4">👶</div>
-              <div className="bg-purple-200 rounded-lg p-3 inline-block">
-                <span className="text-purple-800 font-bold">Dani Santos</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+    <section className="bg-creme py-12 px-4 text-center">
+      <h2 className="text-3xl md:text-4xl font-bold text-brand-pink mb-4">
+        <span role="img" aria-label="gift">🎁</span> BÔNUS INCRÍVEIS!
+      </h2>
+      <p className="text-lg text-gray-600 mb-10 max-w-2xl mx-auto">
+        Além do eBook completo com mais de 100 receitinhas, você ainda recebe esses bônus incríveis para facilitar ainda mais sua rotina:
+      </p>
+      <Swiper
+        modules={[Autoplay]}
+        loop={true}
+        autoplay={{
+          delay: 2500,
+          disableOnInteraction: false,
+        }}
+        slidesPerView={'auto'}
+        spaceBetween={30}
+        centeredSlides={true}
+        className="mySwiper"
+      >
+        {images.map((image, index) => (
+          <SwiperSlide key={index} style={{ width: '256px' }}>
+            <img src={image} alt={`Bonus image ${index + 1}`} className="w-full h-auto rounded-lg shadow-lg" />
+          </SwiperSlide>
+        ))}
+      </Swiper>
     </section>
   );
 };

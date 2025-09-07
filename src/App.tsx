@@ -1,24 +1,38 @@
 import React from 'react';
-import Hero from './components/Hero';
+import HeadlineSection from './components/HeadlineSection';
 import VideoSection from './components/VideoSection';
-import AboutSection from './components/AboutSection';
-import PreviewSection from './components/PreviewSection';
+import WhatYouGetSection from './components/WhatYouGetSection';
 import TestimonialsSection from './components/TestimonialsSection';
+import FAQSection from './components/FAQSection';
+import Footer from './components/Footer';
+import FearsSection from './components/FearsSection';
+import ForWhomSection from './components/ForWhomSection';
 import BonusSection from './components/BonusSection';
+import EbookPeekSection from './components/EbookPeekSection';
+import MethodSection from './components/MethodSection';
+import System3SSection from './components/System3SSection';
+import GuaranteeSection from './components/GuaranteeSection';
 import OfferSection from './components/OfferSection';
 
-function App() {
+const App: React.FC = () => {
   return (
-    <div className="min-h-screen bg-gradient-to-b from-pink-100 to-yellow-50">
-      <Hero />
+    <div className="App">
+      <HeadlineSection />
       <VideoSection />
-      <AboutSection />
-      <PreviewSection />
-      <TestimonialsSection />
+      <FearsSection />
+      <MethodSection />
+      <System3SSection />
+      <EbookPeekSection />
       <BonusSection />
+      <WhatYouGetSection />
+      <TestimonialsSection />
+      <ForWhomSection />
       <OfferSection />
+      <GuaranteeSection />
+      <FAQSection />
+      <Footer />
     </div>
   );
-}
+};
 
 export default App;
